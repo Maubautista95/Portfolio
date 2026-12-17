@@ -7,6 +7,12 @@ import data from "./data/data.json"
 import dataEnglish from "./data/dataEnglish.json"
 import ArrowUp from "../src/components/ArrowUp/ArrowUp"
 import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import { ParticlesProvider } from '@tsparticles/react';
+import { loadSlim } from '@tsparticles/slim';
+
+const initParticles = async (engine) => {
+  await loadSlim(engine);
+};
 
 const DivBody = styled.div`
   font-family: "Quicksand", sans-serif;
@@ -23,7 +29,7 @@ function App() {
 
   return (
 
-    <>
+    <ParticlesProvider init={initParticles}>
       <DivBody>
       <ArrowUp />
         <LanguageTopBar></LanguageTopBar>
@@ -38,8 +44,7 @@ function App() {
         </BrowserRouter>
         
       </DivBody>
-      
-    </>
+    </ParticlesProvider>
   );
 }
 

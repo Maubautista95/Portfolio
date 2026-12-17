@@ -2,6 +2,7 @@ import React, { useRef } from "react";
 import styled from "styled-components";
 import imageSpace from "../../images/OutterSpace.jpg";
 import WorkCard from "../WorkCard/WorkCard";
+import ParticlesBackground from "../ParticlesBackground/ParticlesBackground";
 
 const DivBackGround = styled.div`
   background-image: url(${imageSpace});
@@ -11,6 +12,13 @@ const DivBackGround = styled.div`
   margin: 0 -15vw;
   padding: 0 15vw 70px 15vw;
   text-align: center;
+  position: relative;
+  overflow: hidden;
+
+  & > *:not(:first-child) {
+    position: relative;
+    z-index: 1;
+  }
 
   h2 {
     padding: 40px 0 0 0;
@@ -48,6 +56,7 @@ function MyWork({ dataProyectos, dataMyWork}) {
   return (
     <>
       <DivBackGround id="MyWork">
+        <ParticlesBackground id="tsparticles-mywork" />
         <h2>{dataMyWork.title}</h2>
         <p>{dataMyWork.description}</p>
         <DivWorks>

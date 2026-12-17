@@ -4,6 +4,7 @@ import CopyToClipboard from 'react-copy-to-clipboard';
 import WhatsAppIcon from "../../images/WhatsAppIcon.svg"
 import LinkedInLogo from "../../images/LinkedIn.svg"
 import CopyLogo from "../../images/CopyIcon.svg";
+import ParticlesBackground from "../ParticlesBackground/ParticlesBackground";
 
 
 
@@ -15,6 +16,13 @@ const DivFooter = styled.div`
     height: 300px;
     background: radial-gradient(circle, rgba(0,0,0,1) 75%, rgba(19,35,102,1) 96%);
     color: white;
+    position: relative;
+    overflow: hidden;
+
+    & > *:not(:first-child) {
+        position: relative;
+        z-index: 1;
+    }
     
     h2{
         text-align: center;
@@ -76,6 +84,7 @@ function Footer ({dataContact}){
     return <>
 
         <DivFooter>
+            <ParticlesBackground id="tsparticles-footer" />
             <h2>{dataContact.contactTitle}</h2>
            
             <DivContact>
