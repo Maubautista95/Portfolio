@@ -16,6 +16,7 @@ const StyledArrowDiv= styled.div`
     position: fixed;
     bottom: 65px;
     right: 50px;
+    z-index: 2000;
     transition: 0.8s;
 
     &:hover{
